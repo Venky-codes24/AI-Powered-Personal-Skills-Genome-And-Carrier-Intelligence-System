@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+backend/.env
+
+# Local dev databases
+*.db
+*.sqlite*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+
+# Uploads
+uploads/
