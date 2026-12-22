@@ -1,20 +1,60 @@
-# Environment & secrets
+# ==============================================================================
+# Environment & Secrets
+# ==============================================================================
 .env
+.env.*
+!.env.example
 backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 
-# Local dev databases
+# ==============================================================================
+# Local Databases & Uploaded Files
+# ==============================================================================
 *.db
-*.sqlite*
+*.sqlite
+*.sqlite3
+uploads/
+backend/uploads/
 
-# Python
+# ==============================================================================
+# Python / FastAPI
+# ==============================================================================
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
 .venv/
+venv/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
-# Node / Vite
+# ==============================================================================
+# Node / React / Vite
+# ==============================================================================
 node_modules/
+frontend/node_modules/
+dist/
 frontend/dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Uploads
-uploads/
+# ==============================================================================
+# IDEs, Editors & OS Artifacts
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

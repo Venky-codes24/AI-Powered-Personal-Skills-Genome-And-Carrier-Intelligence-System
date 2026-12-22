@@ -1,57 +1,72 @@
 # AI-Powered Personal Skill Genome and Career Intelligence System
 
-An intelligent, explainable full-stack platform designed to analyze students' technical skills, GitHub repositories, resumes, academic records, and assessments to map a dynamic **Personal Skill Genome**, identify skill gaps, and generate personalized career roadmaps.
+An intelligent, explainable full-stack platform designed to analyze students' technical skills, GitHub repositories, resumes, academic records, and assessments to map a dynamic **Personal Skill Genome**, identify skill gaps, generate personalized learning roadmaps, and run AI-graded mock interviews.
 
 ---
 
 ## Project Structure
 
-```
+```text
 .
+├── .github/
+│   └── workflows/ci.yml      # GitHub Actions CI (Backend pytest + Frontend Vite build)
+├── .editorconfig             # Shared editor indentation & line-ending rules
+├── .env.example              # Unified environment variable template
+├── .gitattributes            # Cross-platform LF / CRLF & binary rules
+├── .gitignore                # Secrets, DBs, virtualenvs, node_modules & build exclusions
 ├── backend/                  # FastAPI + SQLAlchemy + Pydantic REST API
 │   ├── app/
-│   │   ├── api/v1/           # Auth, Student, Placement Officer, Admin routes
-│   │   ├── core/             # Config, JWT security, RBAC dependencies
+│   │   ├── ai/               # Skill Taxonomy, Resume NLP, Hidden Skills, Genome, Career, Roadmap & Interview Engines
+│   │   ├── api/v1/           # Auth (+ password reset), Students, Resumes, GitHub, Skills, Assessments, Genome, Careers, Roadmap, Interview, Admin, Placement
+│   │   ├── core/             # Config, JWT/bcrypt/token security, RBAC dependencies
 │   │   ├── db/               # SQLAlchemy session & database seed script
 │   │   ├── models/           # Relational ORM models
-│   │   └── schemas/          # Pydantic request/response schemas
-│   ├── tests/                # Pytest API & RBAC test suite
+│   │   ├── schemas/          # Pydantic request/response schemas
+│   │   └── services/         # GitHub REST analyzer & Industry Demand benchmarks
+│   ├── tests/                # Pytest API, Auth/Reset, Phase 2, Phase 3 & Phase 4 suites
+│   ├── .env.example          # Backend environment template
+│   ├── pyproject.toml        # Pytest & Ruff configuration
 │   └── requirements.txt
-├── frontend/                 # React 19 + Vite + Tailwind CSS + Recharts
-│   └── src/
-│       ├── api/              # Axios client & endpoint modules
-│       ├── components/       # ProtectedRoute & DashboardLayout
-│       ├── context/          # JWT AuthContext
-│       └── pages/            # Landing, Login, Register, Dashboards, Profile
+├── frontend/                 # React 19 + Vite + Tailwind CSS v4 + Recharts
+│   ├── src/
+│   │   ├── api/              # Axios client & modular endpoint wrappers
+│   │   ├── components/       # AuthLayout, BrandLogo, DashboardLayout, ProtectedRoute
+│   │   ├── context/          # JWT AuthContext
+│   │   └── pages/            # Public, Auth/Reset, Student, Placement Officer & Admin workspaces
+│   ├── .env.example          # Frontend Vite environment template
+│   ├── .prettierignore
+│   ├── .prettierrc           # Prettier formatting rules
+│   ├── package.json
+│   └── vite.config.js
 ├── database/
-│   ├── schema.sql            # Complete 28-table normalized MySQL 8.0+ DDL
+│   ├── schema.sql            # Normalized MySQL 8.0+ DDL
 │   └── seed.sql              # Initial skills & career role catalog
-├── docs/
-│   └── ARCHITECTURE.md       # System architecture & phased plan
-└── .env.example              # Environment variable template
+└── docs/
+    └── ARCHITECTURE.md       # System architecture & phased plan
 ```
 
 ---
 
-## Phase 1 Setup & Execution
+## Local Setup & Execution
 
-### 1. Database Setup (MySQL 8.0+)
+### 1. Database Setup (MySQL 8.0+ or SQLite Dev Fallback)
 
-Create the database and all 28 normalized tables:
+To use MySQL 8.0+:
 
 ```bash
 mysql -u root -p < database/schema.sql
 mysql -u root -p < database/seed.sql
 ```
 
+*(For quick local development without MySQL installed, `DATABASE_URL=sqlite:///./skill_genome_dev.db` works out of the box.)*
+
 ### 2. Backend Setup (FastAPI)
 
-1. Copy `.env.example` to `backend/.env` and configure your `DATABASE_URL` and `SECRET_KEY`:
-   ```env
-   DATABASE_URL=mysql+pymysql://root:your_password@localhost:3306/skill_genome_db
-   SECRET_KEY=replace-with-a-strong-random-key
+1. Copy `backend/.env.example` to `backend/.env` and configure `DATABASE_URL`, `SECRET_KEY`, and optional SMTP settings:
+   ```powershell
+   Copy-Item backend\.env.example backend\.env
    ```
-2. Activate the virtual environment and install dependencies (already created if using the local `.venv`):
+2. Create/activate the virtual environment and install dependencies:
    ```powershell
    cd backend
    .\.venv\Scripts\Activate.ps1
@@ -65,7 +80,7 @@ mysql -u root -p < database/seed.sql
    ```powershell
    uvicorn app.main:app --reload --port 8000
    ```
-   API documentation will be available at `http://127.0.0.1:8000/docs`.
+   API documentation is available at `http://127.0.0.1:8000/docs`.
 
 ### 3. Frontend Setup (React + Vite)
 
@@ -77,7 +92,7 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
-### 4. Running Automated Tests
+### 4. Running Automated Tests & Production Build
 
 ```powershell
 cd backend
@@ -91,10 +106,9 @@ npm run build
 
 ---
 
-## Phased Development Status
+## Implemented Modules
 
-- **Phase 1 (Completed):** System architecture, 28-table MySQL schema, FastAPI + SQLAlchemy setup, JWT authentication, RBAC (`student`, `admin`, `placement_officer`), Student Profile & Portfolio management, Landing, Login, Register, and Student/Admin/Placement dashboards.
-- **Phase 2 (Completed):** Resume PDF/DOCX upload & NLP extraction + estimated ATS-style scoring, GitHub REST API analyzer, Hidden Skill Discovery Engine, and Skill Validation Assessments.
-- **Phase 3 (Completed):** Interactive Personal Skill Genome Explorer (`/student/genome`), Skill Gap & Industry Demand Analyzer (`/student/skill-gaps`), and Explainable Career Recommendations (`/student/careers`).
-- **Phase 4 (Next):** Personalized Learning Roadmap, Skill Growth Tracker, AI Interview Prep, and Resume Improvement Assistant.
-- **Phase 5 & 6:** Full Admin & Placement Officer analytics, Company-Specific Prep, Job Alerts, and full QA/Security testing.
+- **Phase 1 — Foundation & Auth**: Normalized relational schema, FastAPI + SQLAlchemy setup, JWT authentication, single-use forgot/reset password flow, RBAC (`student`, `admin`, `placement_officer`), Student Profile & Portfolio management, and role-specific dashboards.
+- **Phase 2 — Multi-Source Signal Analyzers**: Resume PDF/DOCX upload & NLP extraction + estimated ATS-style scoring, GitHub REST API repository/complexity analyzer, Hidden Skill Discovery Engine, and Skill Validation Assessments.
+- **Phase 3 — Skill Genome & Career Intelligence**: Interactive 10-domain Personal Skill Genome Explorer (`/student/genome`), Skill Gap & Industry Demand Analyzer (`/student/skill-gaps`), and Explainable Career Recommendations (`/student/careers`).
+- **Phase 4 — Career Accelerator**: Personalized weekly Learning Roadmap with milestone tracking (`/student/roadmap`) and AI Technical Interview Preparation with TF-IDF + concept evaluation (`/student/interview`).
