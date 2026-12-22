@@ -12,7 +12,7 @@ from app.core.deps import get_current_student_profile
 from app.db.session import get_db
 from app.models.career import JobRole
 from app.models.student import StudentProfile
-from app.schemas.phase3 import (
+from app.schemas.genome import (
     CareerRecommendationsResponse,
     IndustryDemandResponse,
     JobRoleSummary,

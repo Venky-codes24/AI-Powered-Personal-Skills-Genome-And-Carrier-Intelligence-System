@@ -19,7 +19,7 @@ import {
 } from "recharts";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { connectGitHub, fetchMyGitHub } from "../api/phase2";
+import { connectGitHub, fetchMyGitHub } from "../api/analysis";
 
 export default function GitHubAnalyzerPage() {
   const [report, setReport] = useState(null);

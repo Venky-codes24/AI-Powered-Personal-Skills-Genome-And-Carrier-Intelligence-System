@@ -30,7 +30,7 @@ import {
 } from "recharts";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { fetchSkillGenome, recalculateSkillGenome } from "../api/phase3";
+import { fetchSkillGenome, recalculateSkillGenome } from "../api/genome";
 
 const STATUS_BADGE = {
   verified: "border-emerald-500/30 bg-emerald-500/15 text-emerald-200",

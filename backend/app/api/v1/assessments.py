@@ -9,7 +9,7 @@ from app.db.session import get_db
 from app.models.assessment import Assessment, AssessmentResult
 from app.models.skill import SkillEvidence, StudentSkill, ValidationStatus
 from app.models.student import StudentProfile
-from app.schemas.phase2 import (
+from app.schemas.analysis import (
     AssessmentDetailResponse,
     AssessmentResultResponse,
     AssessmentSubmissionRequest,

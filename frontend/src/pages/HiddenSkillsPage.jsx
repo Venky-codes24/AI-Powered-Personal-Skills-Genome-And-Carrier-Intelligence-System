@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Info, RefreshCw, Sparkles } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { discoverHiddenSkills, fetchDiscoveredSkills } from "../api/phase2";
+import { discoverHiddenSkills, fetchDiscoveredSkills } from "../api/analysis";
 
 const STATUS_STYLE = {
   verified: "border-emerald-500/30 bg-emerald-500/15 text-emerald-200",

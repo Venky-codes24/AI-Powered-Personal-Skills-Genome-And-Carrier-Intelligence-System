@@ -30,7 +30,7 @@ import {
   fetchJobRoles,
   fetchSkillGaps,
   refreshSkillGaps,
-} from "../api/phase3";
+} from "../api/genome";
 
 const GAP_STYLE = {
   met: "border-emerald-500/30 bg-emerald-500/15 text-emerald-200",

@@ -13,13 +13,13 @@ import {
 } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { fetchJobRoles } from "../api/phase3";
+import { fetchJobRoles } from "../api/genome";
 import {
   fetchInterviewSession,
   fetchInterviewTopics,
   startInterviewSession,
   submitInterviewAnswer,
-} from "../api/phase4";
+} from "../api/accelerator";
 
 function scoreColor(score) {
   if (score >= 75) return "border-emerald-500/30 bg-emerald-500/15 text-emerald-200";

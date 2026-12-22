@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AlertCircle, Award, CheckCircle2, Clock, PlayCircle, XCircle } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { fetchAssessmentDetail, fetchAssessments, submitAssessment } from "../api/phase2";
+import { fetchAssessmentDetail, fetchAssessments, submitAssessment } from "../api/analysis";
 
 export default function SkillAssessmentsPage() {
   const [assessments, setAssessments] = useState([]);

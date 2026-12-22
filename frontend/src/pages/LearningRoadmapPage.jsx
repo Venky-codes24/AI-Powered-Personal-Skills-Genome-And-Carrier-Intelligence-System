@@ -16,13 +16,13 @@ import {
 } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { fetchJobRoles } from "../api/phase3";
+import { fetchJobRoles } from "../api/genome";
 import {
   deleteRoadmap,
   fetchMyRoadmaps,
   generateRoadmap,
   toggleRoadmapStep,
-} from "../api/phase4";
+} from "../api/accelerator";
 
 const PRIORITY_STYLE = {
   high: "bg-rose-500/20 text-rose-300",

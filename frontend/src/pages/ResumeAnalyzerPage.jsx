@@ -19,7 +19,7 @@ import {
 } from "recharts";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { downloadResumeReport, fetchLatestResume, uploadResume } from "../api/phase2";
+import { downloadResumeReport, fetchLatestResume, uploadResume } from "../api/analysis";
 
 const TARGET_ROLES = [
   "",

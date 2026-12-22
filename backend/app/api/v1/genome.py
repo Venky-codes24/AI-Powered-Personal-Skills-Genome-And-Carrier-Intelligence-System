@@ -6,7 +6,7 @@ from app.ai.genome_engine import get_skill_genome, recalculate_skill_genome
 from app.core.deps import get_current_student_profile
 from app.db.session import get_db
 from app.models.student import StudentProfile
-from app.schemas.phase3 import SkillGapAnalysisResponse, SkillGenomeResponse
+from app.schemas.genome import SkillGapAnalysisResponse, SkillGenomeResponse
 
 router = APIRouter(tags=["Skill Genome & Gaps"])
 

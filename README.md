@@ -20,16 +20,16 @@ An intelligent, explainable full-stack platform designed to analyze students' te
 │   │   ├── api/v1/           # Auth (+ password reset), Students, Resumes, GitHub, Skills, Assessments, Genome, Careers, Roadmap, Interview, Admin, Placement
 │   │   ├── core/             # Config, JWT/bcrypt/token security, RBAC dependencies
 │   │   ├── db/               # SQLAlchemy session & database seed script
-│   │   ├── models/           # Relational ORM models
-│   │   ├── schemas/          # Pydantic request/response schemas
+│   │   ├── models/           # Relational ORM models (User, Student, Skill, Career, Intelligence)
+│   │   ├── schemas/          # Pydantic schemas (auth, student, analysis, genome, accelerator)
 │   │   └── services/         # GitHub REST analyzer & Industry Demand benchmarks
-│   ├── tests/                # Pytest API, Auth/Reset, Phase 2, Phase 3 & Phase 4 suites
+│   ├── tests/                # Pytest suites (auth, password reset, analyzers, genome/careers, roadmap/interview)
 │   ├── .env.example          # Backend environment template
 │   ├── pyproject.toml        # Pytest & Ruff configuration
 │   └── requirements.txt
 ├── frontend/                 # React 19 + Vite + Tailwind CSS v4 + Recharts
 │   ├── src/
-│   │   ├── api/              # Axios client & modular endpoint wrappers
+│   │   ├── api/              # Axios client & domain API modules (auth, student, analysis, genome, accelerator)
 │   │   ├── components/       # AuthLayout, BrandLogo, DashboardLayout, ProtectedRoute
 │   │   ├── context/          # JWT AuthContext
 │   │   └── pages/            # Public, Auth/Reset, Student, Placement Officer & Admin workspaces

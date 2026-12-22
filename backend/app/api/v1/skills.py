@@ -5,7 +5,7 @@ from app.ai.hidden_skills import run_hidden_skill_discovery
 from app.core.deps import get_current_student_profile
 from app.db.session import get_db
 from app.models.student import StudentProfile
-from app.schemas.phase2 import HiddenSkillDiscoveryResponse
+from app.schemas.analysis import HiddenSkillDiscoveryResponse
 
 router = APIRouter(prefix="/skills", tags=["Hidden Skill Discovery"])
 

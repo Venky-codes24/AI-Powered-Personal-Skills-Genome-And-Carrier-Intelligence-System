@@ -9,7 +9,7 @@ from app.db.session import get_db
 from app.core.deps import get_current_student_profile
 from app.models.github import GitHubAccount, GitHubRepository
 from app.models.student import StudentProfile
-from app.schemas.phase2 import (
+from app.schemas.analysis import (
     GitHubAnalysisResponse,
     GitHubConnectRequest,
     GitHubRepositoryResponse,

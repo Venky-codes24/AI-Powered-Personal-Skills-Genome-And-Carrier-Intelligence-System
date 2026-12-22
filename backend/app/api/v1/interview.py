@@ -10,7 +10,7 @@ from app.ai.interview_engine import (
 from app.core.deps import get_current_student_profile
 from app.db.session import get_db
 from app.models.student import StudentProfile
-from app.schemas.phase4 import (
+from app.schemas.accelerator import (
     InterviewAnswerRequest,
     InterviewAnswerResponse,
     InterviewSessionDetailResponse,

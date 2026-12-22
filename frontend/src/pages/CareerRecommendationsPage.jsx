@@ -26,7 +26,7 @@ import { extractApiError } from "../api/client";
 import {
   fetchCareerRecommendations,
   regenerateCareerRecommendations,
-} from "../api/phase3";
+} from "../api/genome";
 
 const ELIGIBILITY_STYLE = {
   ready: {
