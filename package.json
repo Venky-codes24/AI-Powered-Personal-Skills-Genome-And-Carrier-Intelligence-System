@@ -1,0 +1,16 @@
+{
+  "name": "skillgenome-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root convenience scripts for SkillGenome AI (frontend, backend-node, and ai-engine)",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "start": "npm --prefix backend-node start",
+    "backend": "npm --prefix backend-node start",
+    "backend:dev": "npm --prefix backend-node run dev",
+    "test": "npm --prefix backend-node test",
+    "install:all": "npm --prefix frontend install && npm --prefix backend-node install"
+  }
+}

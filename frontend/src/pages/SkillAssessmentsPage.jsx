@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { AlertCircle, Award, CheckCircle2, Clock, PlayCircle, XCircle } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { extractApiError } from "../api/client";
-import { fetchAssessmentDetail, fetchAssessments, submitAssessment } from "../api/analysis";
+import {
+  fetchAssessmentDetail,
+  fetchAssessments,
+  generateDynamicAssessment,
+  submitAssessment,
+} from "../api/analysis";
 
 export default function SkillAssessmentsPage() {
   const [assessments, setAssessments] = useState([]);
@@ -12,6 +17,9 @@ export default function SkillAssessmentsPage() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [generating, setGenerating] = useState(false);
+  const [customSkill, setCustomSkill] = useState("Python");
+  const [customDifficulty, setCustomDifficulty] = useState("intermediate");
   const [error, setError] = useState("");
 
   const loadList = async () => {
@@ -39,6 +47,28 @@ export default function SkillAssessmentsPage() {
       setStartedAt(Date.now());
     } catch (err) {
       setError(extractApiError(err, "Could not start assessment."));
+    }
+  };
+
+  const handleGenerateCustom = async (e) => {
+    e.preventDefault();
+    setError("");
+    setResult(null);
+    setGenerating(true);
+    try {
+      const detail = await generateDynamicAssessment({
+        skill_name: customSkill,
+        difficulty: customDifficulty,
+        count: 3,
+      });
+      setActiveAssessment(detail);
+      setAnswers({});
+      setStartedAt(Date.now());
+      await loadList();
+    } catch (err) {
+      setError(extractApiError(err, "Could not generate skill assessment."));
+    } finally {
+      setGenerating(false);
     }
   };
 
@@ -226,7 +256,53 @@ export default function SkillAssessmentsPage() {
 
       {/* Assessment Catalog */}
       {!activeAssessment && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="space-y-6">
+          <form
+            onSubmit={handleGenerateCustom}
+            className="glass-card flex flex-col justify-between gap-3 rounded-2xl p-5 sm:flex-row sm:items-end"
+          >
+            <div className="grid flex-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-300">
+                  Skill Track
+                </label>
+                <select
+                  value={customSkill}
+                  onChange={(e) => setCustomSkill(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                >
+                  <option value="Python">Python</option>
+                  <option value="SQL">SQL</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="React">React</option>
+                </select>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium text-slate-300">
+                  Difficulty
+                </label>
+                <select
+                  value={customDifficulty}
+                  onChange={(e) => setCustomDifficulty(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                >
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+            <button
+              type="submit"
+              disabled={generating}
+              className="accent-gradient inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white disabled:opacity-60"
+            >
+              <PlayCircle className="h-3.5 w-3.5" />
+              {generating ? "Generating..." : "Generate Custom Quiz"}
+            </button>
+          </form>
+
+          <div className="grid gap-4 md:grid-cols-2">
           {loading
             ? [1, 2].map((n) => <div key={n} className="glass-card h-40 animate-pulse rounded-2xl" />)
             : assessments.map((a) => (
@@ -267,6 +343,7 @@ export default function SkillAssessmentsPage() {
                   </div>
                 </div>
               ))}
+          </div>
         </div>
       )}
     </DashboardLayout>

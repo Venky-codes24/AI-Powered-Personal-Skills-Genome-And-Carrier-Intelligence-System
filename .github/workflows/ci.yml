@@ -1,4 +1,4 @@
-name: CI — Backend Tests & Frontend Build
+name: CI — Node Backend, Python AI Engine & Frontend Build
 
 on:
   push:
@@ -7,8 +7,56 @@ on:
     branches: [main]
 
 jobs:
-  backend-tests:
-    name: Backend Pytest Suite
+  ai-engine-tests:
+    name: Python AI Engine (ai-engine)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-engine
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-engine/requirements.txt
+
+      - name: Install AI engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ai-engine pytest suite
+        run: pytest -v
+
+  node-backend-tests:
+    name: Node.js + Express Backend (backend-node)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-node
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend-node/package-lock.json
+
+      - name: Install Node backend dependencies
+        run: npm ci
+
+      - name: Run Node.js unit & API tests
+        run: node --test tests/phase3_api.test.js
+
+  legacy-backend-tests:
+    name: Legacy Python Backend Tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -24,7 +72,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
 
-      - name: Install backend dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt

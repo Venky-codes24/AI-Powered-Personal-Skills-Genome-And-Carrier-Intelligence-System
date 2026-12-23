@@ -14,6 +14,8 @@ class Settings(BaseSettings):
 
     # Primary database URI (MySQL by default; override via .env for environment/tests)
     DATABASE_URL: str = "mysql+pymysql://root:password@localhost:3306/skill_genome_db"
+    DB_SSL_MODE: str = ""
+    DB_SSL_CA: str = ""
 
     # Security / JWT
     SECRET_KEY: str = "dev-only-change-this-secret-key-before-production-use"
@@ -30,8 +32,9 @@ class Settings(BaseSettings):
     SMTP_FROM_EMAIL: str = "noreply@skillgenome.edu"
     SMTP_USE_TLS: bool = True
 
-    # CORS (comma-separated string or JSON list in .env)
+    # CORS (comma-separated string or JSON list in .env, plus optional regex for preview URLs)
     BACKEND_CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    BACKEND_CORS_ORIGIN_REGEX: str = ""
 
     # File uploads
     UPLOAD_DIR: str = "uploads/resumes"

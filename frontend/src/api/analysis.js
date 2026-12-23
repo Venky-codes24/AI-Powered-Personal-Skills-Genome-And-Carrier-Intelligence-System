@@ -59,3 +59,8 @@ export async function submitAssessment(assessmentId, payload) {
   const { data } = await apiClient.post(`/assessments/${assessmentId}/submit`, payload);
   return data;
 }
+
+export async function generateDynamicAssessment(payload) {
+  const { data } = await apiClient.post("/assessments/generate", payload);
+  return data;
+}
